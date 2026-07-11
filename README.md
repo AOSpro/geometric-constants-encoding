@@ -10,7 +10,7 @@ As scientific discovery progresses, the number of mathematical and physical cons
 
 ## 📐 How It Works (The Core Rules)
 
-The system bridges **Information Theory** and **Discrete Geometry** through three fundamental rules:
+The system bridges **Information Theory** and **Discrete Geometry** through four fundamental rules:
 
 1. **Clockwise Reading Order:** The evaluation of a polygon's edges always starts from a designated reference edge (e.g., the bottom edge) and proceeds **clockwise**.
 2. **Binary Weighting:** The $k$-th edge (starting from $k = 0$) carries a binary weight of $2^k$. 
@@ -23,24 +23,29 @@ The system bridges **Information Theory** and **Discrete Geometry** through thre
 The total numerical capacity of any given $N$-gon is defined by the formula:
 $$\text{Capacity} = \sum_{k=0}^{N-1} 2^k = 2^N - 1$$
 
+4. **The Decimal Separator (`|`):** To represent floating-point decimals, a vertical line `|` (Pipe) is rendered between two polygons. The polygon to the left of `|` encodes the whole integer, while the polygon to the right encodes the fractional component as an independent sequence.
+
 ---
 
 ## 💡 Representation Format
 
-A standard constant is represented using a sequence of geometric structures separated by a hyphen connector (`-`), which acts as the decimal/floating-point separator.
+A standard decimal constant is represented using a sequence of geometric structures separated by a pipe connector (`|`).
 
 ### Example: Representing Euler's Number ($e \approx 2.7$)
 
 To represent the approximation $2.7$:
 
 #### 1. Integer Part (2):
-* Since the value is small, we can use a **Square** ($N=4$).
+* Since the value is small, we can use a **Triangle** ($N=3$).
 * Target value = $2$, which maps to $2^1$.
-* **Action:** Draw/activate only the **1st edge** (the right vertical edge if starting from the bottom).
+* **Action:** Draw a Triangle, activating only the **1st edge** (the right diagonal edge if starting from the bottom).
 
-#### 2. Fractional Part (7):
+#### 2. Separator (`|`):
+* **Action:** A vertical pipe `|` is drawn to distinctively separate the integer from the fraction.
+
+#### 3. Fractional Part (7):
 * Target value = $7$, which maps to $2^0 + 2^1 + 2^2$ ($1 + 2 + 4$).
-* **Action:** Use a **Triangle** ($N=3$) or **Square** ($N=4$) and activate the edges corresponding to $k=0, 1, 2$.
+* **Action:** Use a **Triangle** ($N=3$) and activate all its three edges.
 
 ---
 
@@ -53,7 +58,9 @@ To represent the approximation $2.7$:
 ---
 
 ## 🛠️ Roadmap & Contribution
-- [ ] Implement a Python rendering script using `matplotlib` / `turtle`.
+- [x] Design core concept with Dynamic $N$-gons.
+- [x] Add vertical pipe (`|`) decimal separator logic.
+- [x] Implement a Python rendering script using `turtle`.
 - [ ] Create a custom TrueType Font (TTF) mapping geometry to numbers.
 - [ ] Build a database of existing constants mapped to GEC IDs.
 
